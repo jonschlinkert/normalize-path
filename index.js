@@ -27,6 +27,13 @@ module.exports = function(path, stripTrailing) {
     }
   }
 
+  // preserve the leading slashes of a UNC path (`\\server\share\...`),
+  // consistent with the win32 namespace prefixes handled above
+  if (prefix === '' && len > 2 && path[0] === '\\' && path[1] === '\\' && path[2] !== '\\' && path[2] !== '/') {
+    path = path.slice(2);
+    prefix = '//';
+  }
+
   var segs = path.split(/[/\\]+/);
   if (stripTrailing !== false && segs[segs.length - 1] === '') {
     segs.pop();
